@@ -1,0 +1,86 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--qa-border);
+  border-radius: var(--qa-radius-md);
+  background: var(--qa-bg-surface);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--qa-color-primary);
+    box-shadow: var(--qa-shadow-md);
+  }
+}
+
+.imageWrap {
+  position: relative;
+  background: var(--qa-slate-100);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  line-height: 1.4;
+}
+
+.badge_first {
+  background: rgba(37, 99, 235, 0.92);
+}
+
+.badge_change {
+  background: rgba(245, 158, 11, 0.92);
+}
+
+.badge_fallback {
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.timestamp {
+  color: var(--qa-slate-700);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.status {
+  color: var(--qa-slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+}
+
+.empty {
+  padding: 48px 0;
+}

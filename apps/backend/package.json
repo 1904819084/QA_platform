@@ -1,0 +1,36 @@
+{
+  "name": "@qa-platform/backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "GULUX_ENV=dev gulux dev --root . --config src/config --tsc",
+    "build": "gulux build --root . --config src/config",
+    "start": "NODE_ENV=production gulux start --root . --config src/config",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.ts\" --max-warnings=0",
+    "lint:fix": "eslint \"src/**/*.ts\" --fix",
+    "worker": "tsx src/workers/inspectionWorker.ts",
+    "dispatcher": "tsx src/dispatchers/outboxDispatcher.ts",
+    "migrate": "tsx src/db/migrate.ts"
+  },
+  "dependencies": {
+    "@gulux/cli": "^1.25.16",
+    "@gulux/gulux": "^4.1.0",
+    "@next-ai/fornax-sdk": "^2.4.5",
+    "@qa-platform/shared": "workspace:*",
+    "bullmq": "^5.78.0",
+    "dotenv": "^16.6.1",
+    "execa": "^9.6.0",
+    "ioredis": "5.10.1",
+    "nanoid": "^5.1.6",
+    "pg": "^8.16.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@gulux/style": "^1.0.4",
+    "@types/node": "^22.19.1",
+    "@types/pg": "^8.15.6",
+    "tsx": "^4.22.0",
+    "typescript": "^5.9.3"
+  }
+}
